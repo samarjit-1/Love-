@@ -1,0 +1,6 @@
+{
+  "name": "Our Love Story",
+  "description": "A romantic, colourful three-page love story website and Android app with live relationship counter, photo gallery, love meter, and single-file HTML export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

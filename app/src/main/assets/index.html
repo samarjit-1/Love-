@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Our Love Story</title>
+  <meta name="description" content="Our Love Story — A romantic interactive keepsake for couples to celebrate their love, memories, favourite things, and forever together." />
+  <style>
+    :root {
+      --pink-500: #ff2d6a;
+      --pink-400: #ff5c8d;
+      --red-500: #e11d48;
+      --purple-600: #9333ea;
+      --purple-700: #7e22ce;
+      --plum-900: #2b0920;
+      --plum-700: #5b1d47;
+      --plum-500: #87436d;
+      --glass-bg: rgba(255, 255, 255, 0.90);
+      --glass-soft: rgba(255, 245, 249, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --shadow-romantic: 0 20px 50px rgba(131, 18, 72, 0.28);
+      --shadow-card: 0 10px 28px rgba(157, 23, 77, 0.14);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --font-display: 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+      --font-body: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--plum-900);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #ff2d6a 0%, #e11d48 30%, #c026d3 68%, #6d28d9 100%);
+      background-attachment: fixed;
+      line-height: 1.55;
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    /* Ambient glowing orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.45;
+      animation: orbFloat 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #ff7aa8;
+      top: -90px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #d946ef;
+      bottom: -110px;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      background: #fb7185;
+      top: 42%;
+      left: 55%;
+      animation-delay: -9s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -32px) scale(1.12); }
+    }
+
+    /* Floating hearts, roses & teddy bears */
+    .particles-layer,
+    .burst-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .burst-layer {
+      z-index: 90;
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -60px;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 4px 8px rgba(90, 10, 45, 0.18));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.88;
+      }
+      50% {
+        transform: translateY(-52vh) translateX(var(--sway, 24px)) rotate(var(--rot, 16deg)) scale(1.05);
+      }
+      88% {
+        opacity: 0.82;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(calc(var(--sway, 24px) * -0.7)) rotate(calc(var(--rot, 16deg) * -1)) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    .burst-item {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      font-size: 1.8rem;
+      animation: burstFly 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.25) rotate(var(--br));
+        opacity: 0;
+      }
+    }
+
+    /* App Shell & Navigation */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 24px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 30px rgba(88, 12, 54, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-shadow: 0 2px 10px rgba(88, 10, 45, 0.35);
+    }
+
+    .brand-heart {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff, #ffe4ef);
+      color: var(--pink-500);
+      font-size: 1.15rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      animation: heartbeat 1.7s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.16); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.12); }
+      70% { transform: scale(1); }
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(56, 8, 36, 0.22);
+      padding: 5px;
+      border-radius: 999px;
+    }
+
+    .nav-pill {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.9);
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      min-height: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .nav-pill.active {
+      background: #ffffff;
+      color: var(--red-500);
+      box-shadow: 0 4px 14px rgba(88, 12, 54, 0.24);
+    }
+
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-utility {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.22s ease;
+    }
+
+    .btn-utility:hover {
+      background: rgba(255, 255, 255, 0.34);
+      transform: translateY(-1px);
+    }
+
+    .btn-utility.danger:hover {
+      background: rgba(225, 29, 72, 0.85);
+      border-color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      animation: pageReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-romantic);
+      padding: 28px;
+    }
+
+    .login-wrapper {
+      max-width: 560px;
+      margin: 12px auto 0;
+    }
+
+    .hero-emblem {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 2rem;
+    }
+
+    .emblem-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ffe0ec, #f5d0fe);
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.18);
+      font-size: 2rem;
+      animation: gentleBob 3s ease-in-out infinite;
+    }
+
+    .emblem-badge:nth-child(2) {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff2d6a, #c026d3);
+      color: #fff;
+      font-size: 2.3rem;
+      animation-delay: -0.8s;
+    }
+
+    .emblem-badge:nth-child(3) {
+      animation-delay: -1.6s;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      font-weight: 700;
+      text-align: center;
+      background: linear-gradient(135deg, #be123c, #db2777, #7e22ce);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      text-align: center;
+      color: var(--plum-700);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .form-grid .form-group {
+      margin-bottom: 0;
+    }
+
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    label.field-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--plum-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-control,
+    textarea.input-control {
+      width: 100%;
+      padding: 13px 16px;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      color: var(--plum-900);
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #fbcfe8;
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .input-control:focus,
+    textarea.input-control:focus {
+      border-color: var(--pink-500);
+      box-shadow: 0 0 0 4px rgba(255, 45, 106, 0.16);
+    }
+
+    textarea.input-control {
+      min-height: 98px;
+      resize: vertical;
+    }
+
+    .color-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .color-swatch-input {
+      width: 50px;
+      height: 48px;
+      border: 2px solid #fbcfe8;
+      border-radius: 12px;
+      padding: 3px;
+      background: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Choice Cards (Male/Female, Yes/No) */
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      border: 2px solid #fbcfe8;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      min-height: 52px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--plum-700);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.22s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--pink-400);
+      background: #fff1f6;
+      transform: translateY(-1px);
+    }
+
+    .choice-btn.selected {
+      background: linear-gradient(135deg, #ff2d6a, #c026d3);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(219, 39, 119, 0.32);
+    }
+
+    .error-text {
+      color: #be123c;
+      font-size: 0.83rem;
+      font-weight: 600;
+      min-height: 18px;
+      display: none;
+    }
+
+    .error-text.visible {
+      display: block;
+    }
+
+    .playful-note {
+      background: linear-gradient(135deg, #fff1f2, #fae8ff);
+      border: 1.5px solid #f5d0fe;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      color: var(--plum-700);
+      margin-top: 8px;
+      display: none;
+      animation: pageReveal 0.3s ease;
+    }
+
+    .playful-note.visible {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 24px;
+      min-height: 52px;
+      font-family: var(--font-body);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff2d6a 0%, #e11d48 45%, #9333ea 100%);
+      background-size: 200% auto;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.34);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.28s ease;
+    }
+
+    .btn-primary:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(225, 29, 72, 0.42);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .btn-secondary {
+      border: 2px solid #f472b6;
+      border-radius: 999px;
+      padding: 12px 22px;
+      min-height: 48px;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--red-500);
+      background: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.22s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #fff1f5;
+      transform: translateY(-1px);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .action-row .btn-primary {
+      flex: 1 1 220px;
+    }
+
+    /* Live Duration Preview on Page 2 */
+    .duration-preview-box {
+      background: linear-gradient(135deg, #ffe4ef 0%, #f3e8ff 100%);
+      border: 2px solid #f9a8d4;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .duration-preview-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--plum-700);
+      margin-bottom: 10px;
+    }
+
+    .duration-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mini-stat {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 14px;
+      padding: 12px 8px;
+      box-shadow: 0 4px 12px rgba(157, 23, 77, 0.08);
+    }
+
+    .mini-stat .num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--red-500);
+    }
+
+    .mini-stat .lbl {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--plum-500);
+    }
+
+    /* Photo Upload Zone */
+    .upload-zone {
+      border: 2.5px dashed #ec4899;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(255, 241, 246, 0.9), rgba(250, 232, 255, 0.9));
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.dragover {
+      border-color: var(--purple-600);
+      background: #fff0f6;
+      transform: scale(1.01);
+    }
+
+    .upload-zone input[type="file"] {
+      display: none;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .preview-thumb {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.16);
+      border: 2px solid #fff;
+      background: #fdf2f8;
+    }
+
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-photo-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(190, 18, 60, 0.92);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* PAGE 3: OUR LOVE STORY */
+    .story-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .couple-hero {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 232, 244, 0.92));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .couple-names-display {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--plum-900);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 10px 0 12px;
+    }
+
+    .name-highlight {
+      background: linear-gradient(135deg, #e11d48, #9333ea);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-heart-pulse {
+      display: inline-block;
+      font-size: 2.1rem;
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+
+    .couple-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe4ef, #f3e8ff);
+      color: var(--plum-900);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid #fbcfe8;
+    }
+
+    /* Live Counter */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .counter-box {
+      background: linear-gradient(160deg, #ff2d6a, #c026d3);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 14px 8px;
+      box-shadow: 0 10px 22px rgba(190, 18, 60, 0.24);
+    }
+
+    .counter-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .counter-lbl {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      opacity: 0.92;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .total-days-banner {
+      margin-top: 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--plum-700);
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--plum-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Love Meter */
+    .love-meter-card {
+      text-align: center;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 30px;
+      border-radius: 999px;
+      background: #fce7f3;
+      border: 2px solid #fbcfe8;
+      overflow: hidden;
+      position: relative;
+      margin: 16px 0 12px;
+      box-shadow: inset 0 2px 6px rgba(131, 24, 67, 0.12);
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 98%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff2d6a, #e11d48, #d946ef, #ff2d6a);
+      background-size: 200% 100%;
+      animation: shimmerFlow 2.6s linear infinite;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    @keyframes shimmerFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .meter-score {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--red-500);
+    }
+
+    .meter-status {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--plum-700);
+      margin-bottom: 14px;
+    }
+
+    /* Favourites Showcase */
+    .fav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .fav-card {
+      background: linear-gradient(145deg, #ffffff, #fff2f8);
+      border: 1.5px solid #fbcfe8;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease;
+    }
+
+    .fav-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .fav-icon {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .fav-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--plum-500);
+    }
+
+    .fav-value {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--plum-900);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      word-break: break-word;
+    }
+
+    .color-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1.5px #db2777;
+      flex-shrink: 0;
+    }
+
+    /* Special Love Letter */
+    .love-letter {
+      background: linear-gradient(135deg, #fff5f8, #fdf4ff);
+      border: 2px solid #f9a8d4;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      position: relative;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--plum-900);
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    /* Quotes & Cute Messages Grid */
+    .two-col-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .quote-box {
+      background: linear-gradient(145deg, #fff1f6, #f5e8ff);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 1.5px solid #f5d0fe;
+      min-height: 138px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 14px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-style: italic;
+      color: var(--plum-900);
+      margin-bottom: 8px;
+    }
+
+    .quote-author {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--purple-700);
+    }
+
+    /* Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4;
+      background: #fdf2f8;
+      border: 3px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(157, 23, 77, 0.16);
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 16px 32px rgba(157, 23, 77, 0.24);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 8px 10px;
+      background: linear-gradient(transparent, rgba(43, 9, 32, 0.78));
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .empty-gallery {
+      text-align: center;
+      padding: 28px 16px;
+      background: linear-gradient(135deg, #fff1f6, #fae8ff);
+      border-radius: var(--radius-lg);
+      border: 2px dashed #f472b6;
+      color: var(--plum-700);
+    }
+
+    /* Forever Together Section */
+    .forever-card {
+      text-align: center;
+      background: linear-gradient(135deg, #be123c 0%, #db2777 48%, #7e22ce 100%);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.48);
+    }
+
+    .forever-card .section-title {
+      color: #ffffff;
+      justify-content: center;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+    }
+
+    .infinity-symbol {
+      font-size: 2.8rem;
+      display: inline-block;
+      margin-bottom: 6px;
+      animation: gentleBob 2.6s ease-in-out infinite;
+    }
+
+    .forever-sub {
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 620px;
+      margin: 10px auto 18px;
+      font-size: 1rem;
+    }
+
+    .anniversary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .forever-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-white {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      min-height: 48px;
+      background: #ffffff;
+      color: var(--red-500);
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(56, 8, 36, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 6, 22, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: pageReveal 0.25s ease;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 24px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 16px;
+      object-fit: contain;
+      margin-bottom: 14px;
+    }
+
+    .code-box {
+      width: 100%;
+      height: 220px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid #fbcfe8;
+      background: #fff8fb;
+      color: #3b0727;
+      margin: 12px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(43, 9, 32, 0.94);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .counter-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .two-col-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 12px 12px 42px;
+      }
+      .top-bar {
+        padding: 12px;
+        justify-content: center;
+      }
+      .glass-card {
+        padding: 20px 16px;
+        border-radius: 22px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .counter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-pills {
+        width: 100%;
+        justify-content: center;
+      }
+      .nav-pill {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.8rem;
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Romantic Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Continuous Floating Hearts, Roses & Cute Teddy Bears -->
+  <div id="particlesContainer" class="particles-layer" aria-hidden="true"></div>
+  <div id="burstContainer" class="burst-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Navigation & Utility Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-heart" aria-hidden="true">❤️</span>
+        <span>Our Love Story</span>
+      </div>
+
+      <nav class="nav-pills" aria-label="Page navigation">
+        <button type="button" class="nav-pill active" id="navPage1" onclick="navigateTo(1)">
+          <span>💌</span> Love Login
+        </button>
+        <button type="button" class="nav-pill" id="navPage2" onclick="navigateTo(2)">
+          <span>📝</span> Details
+        </button>
+        <button type="button" class="nav-pill" id="navPage3" onclick="navigateTo(3)">
+          <span>💖</span> Love Story
+        </button>
+      </nav>
+
+      <div class="utility-actions">
+        <button type="button" class="btn-utility" id="copyHtmlBtn" onclick="copyHtmlCode()">
+          <span>📋</span> Copy HTML Code
+        </button>
+        <button type="button" class="btn-utility danger" id="resetBtn" onclick="openResetModal()">
+          <span>🔄</span> Reset Website
+        </button>
+      </div>
+    </header>
+
+    <!-- ================= PAGE 1: LOVE LOGIN ================= -->
+    <main>
+      <section id="page1" class="page active" aria-labelledby="loginHeading">
+        <div class="login-wrapper">
+          <div class="glass-card">
+            <div class="hero-emblem" aria-hidden="true">
+              <span class="emblem-badge">🧸</span>
+              <span class="emblem-badge">❤️</span>
+              <span class="emblem-badge">🌹</span>
+            </div>
+
+            <h1 id="loginHeading" class="page-title">Love Login</h1>
+            <p class="page-subtitle">
+              Step into a world of glowing hearts, blooming roses, and sweet memories made just for the two of you.
+            </p>
+
+            <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+              <div class="form-group">
+                <label class="field-label" for="yourName">✨ Enter Your Name</label>
+                <input
+                  type="text"
+                  id="yourName"
+                  class="input-control"
+                  placeholder="e.g., Sophia or Liam"
+                  maxlength="50"
+                  autocomplete="name"
+                />
+                <span id="errYourName" class="error-text">Please enter your lovely name to continue.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="field-label">💫 Select Gender</label>
+                <div class="choice-row" role="radiogroup" aria-label="Gender selection">
+                  <button type="button" class="choice-btn" id="genderMale" onclick="selectGender('Male')">
+                    <span>👨</span> Male
+                  </button>
+                  <button type="button" class="choice-btn" id="genderFemale" onclick="selectGender('Female')">
+                    <span>👩</span> Female
+                  </button>
+                </div>
+                <span id="errGender" class="error-text">Please choose Male or Female.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="field-label">💘 Do You Love Someone?</label>
+                <div class="choice-row" role="radiogroup" aria-label="Do you love someone">
+                  <button type="button" class="choice-btn" id="loveYes" onclick="selectLoveSomeone('Yes')">
+                    <span>💖</span> Yes
+                  </button>
+                  <button type="button" class="choice-btn" id="loveNo" onclick="selectLoveSomeone('No')">
+                    <span>🧸</span> No
+                  </button>
+                </div>
+                <span id="errLoveSomeone" class="error-text">Please select Yes or No.</span>
+                <div id="loveNoNote" class="playful-note">
+                  🌹 Aww, sending you a warm teddy hug! Even if your heart is still waiting, you can still design your dream love story inside.
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary" id="loginSubmitBtn">
+                <span>Unlock Our Love Story</span>
+                <span>💕</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 2: RELATIONSHIP DETAILS ================= -->
+      <section id="page2" class="page" aria-labelledby="detailsHeading">
+        <div class="glass-card">
+          <h2 id="detailsHeading" class="page-title">Relationship Details</h2>
+          <p class="page-subtitle" id="detailsGreeting">
+            Tell us about your special person, your favourite memories, and the little things that make your hearts smile.
+          </p>
+
+          <form id="detailsForm" onsubmit="handleSaveDetails(event)" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="field-label" for="partnerName">💑 Enter Partner Name</label>
+                <input
+                  type="text"
+                  id="partnerName"
+                  class="input-control"
+                  placeholder="Who holds your heart?"
+                  maxlength="50"
+                />
+                <span id="errPartnerName" class="error-text">Please enter your partner's name.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="startDate">📅 Relationship Starting Date</label>
+                <input
+                  type="date"
+                  id="startDate"
+                  class="input-control"
+                  onchange="updateDurationPreview()"
+                />
+                <span id="errStartDate" class="error-text">Please select your relationship starting date.</span>
+              </div>
+            </div>
+
+            <!-- Automatic Duration Preview -->
+            <div class="duration-preview-box" id="durationPreviewBox">
+              <div class="duration-preview-title">⏳ Automatic Relationship Duration</div>
+              <div class="duration-mini-grid">
+                <div class="mini-stat">
+                  <span class="num" id="previewYears">0</span>
+                  <span class="lbl">Years</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="num" id="previewMonths">0</span>
+                  <span class="lbl">Months</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="num" id="previewDays">0</span>
+                  <span class="lbl">Days</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="field-label" for="favColor">🎨 Favourite Colour</label>
+                <div class="color-input-row">
+                  <input
+                    type="color"
+                    id="favColorPicker"
+                    class="color-swatch-input"
+                    value="#ff2d6a"
+                    aria-label="Pick favourite colour swatch"
+                    oninput="syncColorToText(this.value)"
+                  />
+                  <input
+                    type="text"
+                    id="favColor"
+                    class="input-control"
+                    placeholder="e.g., Rose Pink, Royal Purple"
+                    maxlength="40"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="favFood">🍕 Favourite Food</label>
+                <input
+                  type="text"
+                  id="favFood"
+                  class="input-control"
+                  placeholder="e.g., Pizza, Strawberries & Chocolate"
+                  maxlength="60"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="favSong">🎵 Favourite Song</label>
+                <input
+                  type="text"
+                  id="favSong"
+                  class="input-control"
+                  placeholder="e.g., Perfect - Ed Sheeran"
+                  maxlength="80"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="favPlace">📍 Favourite Place</label>
+                <input
+                  type="text"
+                  id="favPlace"
+                  class="input-control"
+                  placeholder="e.g., Sunset Beach, Paris"
+                  maxlength="80"
+                />
+              </div>
+
+              <div class="form-group full-span">
+                <label class="field-label" for="favMovie">🎬 Favourite Movie</label>
+                <input
+                  type="text"
+                  id="favMovie"
+                  class="input-control"
+                  placeholder="e.g., La La Land, The Notebook"
+                  maxlength="80"
+                />
+              </div>
+
+              <div class="form-group full-span">
+                <label class="field-label" for="favThings">🧸 Favourite Things</label>
+                <textarea
+                  id="favThings"
+                  class="input-control"
+                  placeholder="Late night talks, holding hands, rainy day coffee dates, cute teddy bears..."
+                  maxlength="300"
+                ></textarea>
+              </div>
+
+              <div class="form-group full-span">
+                <label class="field-label">📸 Upload Couple Photos</label>
+                <label class="upload-zone" id="uploadDropZone" for="photoInput">
+                  <div style="font-size: 2rem; margin-bottom: 6px;">📷💖</div>
+                  <div style="font-weight: 700; color: #831843;">Tap to Upload Couple Photos</div>
+                  <div style="font-size: 0.84rem; color: #701a75; margin-top: 4px;">
+                    Select one or multiple photos — instant preview &amp; saved automatically
+                  </div>
+                  <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotoUpload(event)" />
+                </label>
+                <div id="photoPreviewGrid" class="preview-grid"></div>
+              </div>
+
+              <div class="form-group full-span">
+                <label class="field-label" for="loveMessage">💌 Write a Special Love Message</label>
+                <textarea
+                  id="loveMessage"
+                  class="input-control"
+                  placeholder="Write something straight from your heart for your special one..."
+                  maxlength="600"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn-secondary" onclick="navigateTo(1)">
+                <span>⬅️</span> Back to Login
+              </button>
+              <button type="submit" class="btn-primary" id="saveDetailsBtn">
+                <span>Save Details &amp; See Our Story</span>
+                <span>✨</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 3: OUR LOVE STORY ================= -->
+      <section id="page3" class="page" aria-labelledby="storyHeading">
+        <div class="story-stack">
+          <!-- Couple Hero + Live Counter -->
+          <div class="glass-card couple-hero">
+            <div style="font-size: 1.9rem;" aria-hidden="true">🌹 🧸 💍</div>
+            <h2 id="storyHeading" class="couple-names-display">
+              <span class="name-highlight" id="displayYourName">You</span>
+              <span class="hero-heart-pulse" aria-hidden="true">❤️</span>
+              <span class="name-highlight" id="displayPartnerName">Your Love</span>
+            </h2>
+
+            <div class="couple-badges" id="coupleBadges"></div>
+
+            <div class="duration-preview-title" style="margin-top: 8px;">
+              ⏱️ Live Relationship Time Together
+            </div>
+            <div class="counter-grid" aria-live="polite">
+              <div class="counter-box">
+                <span class="counter-val" id="liveYears">0</span>
+                <span class="counter-lbl">Years</span>
+              </div>
+              <div class="counter-box">
+                <span class="counter-val" id="liveMonths">0</span>
+                <span class="counter-lbl">Months</span>
+              </div>
+              <div class="counter-box">
+                <span class="counter-val" id="liveDays">0</span>
+                <span class="counter-lbl">Days</span>
+              </div>
+              <div class="counter-box">
+                <span class="counter-val" id="liveHours">00</span>
+                <span class="counter-lbl">Hours</span>
+              </div>
+              <div class="counter-box">
+                <span class="counter-val" id="liveMinutes">00</span>
+                <span class="counter-lbl">Minutes</span>
+              </div>
+              <div class="counter-box">
+                <span class="counter-val" id="liveSeconds">00</span>
+                <span class="counter-lbl">Seconds</span>
+              </div>
+            </div>
+            <div class="total-days-banner" id="totalDaysBanner">
+              Every second together is pure magic ✨
+            </div>
+          </div>
+
+          <!-- Animated Love Meter -->
+          <div class="glass-card love-meter-card">
+            <div class="section-header" style="justify-content: center; margin-bottom: 6px;">
+              <h3 class="section-title">💓 Animated Love Meter</h3>
+            </div>
+            <div class="meter-score" id="loveMeterScore">99%</div>
+            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="99" id="loveMeterBarWrap">
+              <div class="meter-fill" id="loveMeterFill" style="width: 99%;">💖 99%</div>
+            </div>
+            <p class="meter-status" id="loveMeterStatus">
+              Soulmate Connection — Overflowing with warmth &amp; devotion! ✨
+            </p>
+            <button type="button" class="btn-secondary" onclick="boostLoveMeter()">
+              <span>💘</span> Boost Our Love Meter
+            </button>
+          </div>
+
+          <!-- Saved Details & Favourite Things -->
+          <div class="glass-card">
+            <div class="section-header">
+              <h3 class="section-title">🌈 Our Favourite Things &amp; Saved Details</h3>
+              <button type="button" class="btn-secondary" onclick="navigateTo(2)">
+                <span>✏️</span> Edit Details
+              </button>
+            </div>
+            <div class="fav-grid" id="favouritesGrid"></div>
+          </div>
+
+          <!-- Special Love Message -->
+          <div class="glass-card">
+            <div class="section-header">
+              <h3 class="section-title">💌 Special Love Letter</h3>
+            </div>
+            <div class="love-letter" id="displayLoveMessage">
+              "You are my favourite notification, my warmest hug, and my forever home."
+            </div>
+          </div>
+
+          <!-- Romantic Quotes & Cute Messages -->
+          <div class="two-col-cards">
+            <div class="glass-card">
+              <div class="section-header">
+                <h3 class="section-title">🌹 Romantic Quotes</h3>
+              </div>
+              <div class="quote-box" id="quoteCardBox">
+                <p class="quote-text" id="quoteText"></p>
+                <span class="quote-author" id="quoteAuthor"></span>
+              </div>
+              <button type="button" class="btn-primary" onclick="nextQuote()">
+                <span>✨</span> New Romantic Quote
+              </button>
+            </div>
+
+            <div class="glass-card">
+              <div class="section-header">
+                <h3 class="section-title">🧸 Cute Love Messages</h3>
+              </div>
+              <div class="quote-box" id="cuteMsgCardBox">
+                <p class="quote-text" id="cuteMessageText"></p>
+                <span class="quote-author" id="cuteMessageTag">Made with love 💕</span>
+              </div>
+              <button type="button" class="btn-primary" onclick="nextCuteMessage()">
+                <span>💌</span> New Cute Message
+              </button>
+            </div>
+          </div>
+
+          <!-- Photo Gallery -->
+          <div class="glass-card">
+            <div class="section-header">
+              <h3 class="section-title">🖼️ Couple Photo Gallery</h3>
+              <button type="button" class="btn-secondary" onclick="navigateTo(2)">
+                <span>➕</span> Add / Manage Photos
+              </button>
+            </div>
+            <div id="storyGalleryContainer"></div>
+          </div>
+
+          <!-- Forever Together Section -->
+          <div class="glass-card forever-card">
+            <div class="infinity-symbol" aria-hidden="true">♾️</div>
+            <h3 class="section-title" id="foreverTitle">Forever Together</h3>
+            <p class="forever-sub" id="foreverMessage">
+              Through every sunrise, rainy afternoon, and starry night, may your love keep growing brighter, deeper, and sweeter every single day.
+            </p>
+            <div class="anniversary-pill" id="anniversaryCountdown">
+              🎉 Calculating next anniversary...
+            </div>
+            <div class="forever-actions">
+              <button type="button" class="btn-white" onclick="sendKissesAndHugs(event)">
+                <span>💋</span> Send Kisses &amp; Teddy Hugs 🧸
+              </button>
+              <button type="button" class="btn-white" onclick="copyHtmlCode()">
+                <span>📋</span> Copy HTML Code
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightboxModal" class="modal-backdrop" onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <img id="lightboxImage" class="lightbox-img" src="" alt="Couple memory full view" />
+      <p id="lightboxCaption" style="font-weight: 700; color: #5b1d47; margin-bottom: 14px;"></p>
+      <button type="button" class="btn-primary" onclick="closeLightbox()">Close Photo 💖</button>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-backdrop" onclick="closeResetModal(event)" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">🧸💔</div>
+      <h3 id="resetModalTitle" class="page-title" style="font-size: 1.55rem;">Reset Website?</h3>
+      <p style="color: #5b1d47; margin: 10px 0 20px;">
+        This will clear your saved names, relationship date, favourite things, love letter, and uploaded photos so you can start fresh.
+      </p>
+      <div class="action-row" style="margin-top: 0;">
+        <button type="button" class="btn-secondary" style="flex: 1;" onclick="closeResetModal()">Keep Story</button>
+        <button type="button" class="btn-primary" style="flex: 1;" onclick="confirmResetWebsite()">Yes, Reset 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fallback Code Modal (only shown if clipboard permission is blocked in a browser) -->
+  <div id="codeModal" class="modal-backdrop" onclick="closeCodeModal(event)" role="dialog" aria-modal="true" aria-labelledby="codeModalTitle">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 id="codeModalTitle" class="page-title" style="font-size: 1.45rem;">Single-File HTML Code</h3>
+      <p style="font-size: 0.9rem; color: #5b1d47;">
+        Copy or download this complete <code>index.html</code> file and upload it directly to GitHub Pages!
+      </p>
+      <textarea id="htmlCodeTextarea" class="code-box" readonly></textarea>
+      <div class="action-row" style="margin-top: 6px;">
+        <button type="button" class="btn-secondary" style="flex: 1;" onclick="downloadHtmlFile()">⬇️ Download index.html</button>
+        <button type="button" class="btn-primary" style="flex: 1;" onclick="closeCodeModal()">Done ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'our_love_story_data_v1';
+
+    const ROMANTIC_QUOTES = [
+      { text: '“I saw that you were perfect, and so I loved you. Then I saw that you were not perfect and I loved you even more.”', author: '— Angelita Lim' },
+      { text: '“In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine.”', author: '— Maya Angelou' },
+      { text: '“Whatever our souls are made of, yours and mine are the same.”', author: '— Emily Brontë' },
+      { text: '“You are my today and all of my tomorrows.”', author: '— Leo Christopher' },
+      { text: '“I love you not only for what you are, but for what I am when I am with you.”', author: '— Roy Croft' },
+      { text: '“If I know what love is, it is because of you.”', author: '— Hermann Hesse' },
+      { text: '“To love and be loved is to feel the sun from both sides.”', author: '— David Viscott' },
+      { text: '“Every love story is beautiful, but ours is my absolute favourite.”', author: '— Forever Yours' },
+      { text: '“I choose you. And I will choose you over and over and over. Without pause, without a doubt, in a heartbeat.”', author: '— Unknown' },
+      { text: '“You are the finest, loveliest, tenderest, and most beautiful person I have ever known.”', author: '— F. Scott Fitzgerald' },
+      { text: '“When I look at you, I can feel it. I look at you and I am home.”', author: '— Finding Nemo' },
+      { text: '“Grow old along with me; the best is yet to be.”', author: '— Robert Browning' },
+      { text: '“Two souls with but a single thought, two hearts that beat as one.”', author: '— Friedrich Halm' },
+      { text: '“Loving you was the easiest and sweetest thing my heart ever learned to do.”', author: '— Romantic Note' }
+    ];
+
+    const CUTE_MESSAGES = [
+      'Even on my busiest days, a single text from {partner} makes everything feel golden. 💖',
+      'If I had a flower for every time {partner} made me smile, I would walk in an endless rose garden. 🌹',
+      'Sending {partner} a million virtual teddy hugs and forehead kisses right now! 🧸💋',
+      'My favourite place in the entire universe is right next to {partner}. ✨',
+      'Warning: {partner} has officially stolen my heart and I am never asking for it back! 💘',
+      'Just thinking about {partner} puts the cutest smile on my face all day long. 😊❤️',
+      'You + Me + Cozy blankets + Snacks = The absolute best date night ever! 🍕💕',
+      'No matter how many love songs exist, {partner} is still my favourite melody. 🎵💖',
+      'Out of billions of people in the world, my heart went straight to {partner}. 💫',
+      'Thank you for being my best friend, my safe place, and my sweetest adventure. 🦋',
+      'I fall in love with {partner} a little bit more every single morning. ☀️🌹',
+      'You are sweeter than strawberries and warmer than a giant teddy bear! 🍓🧸',
+      'Forever does not feel long enough when I get to spend it laughing with {partner}. ♾️❤️',
+      'Plot twist: We stay crazy about each other for the next hundred years! 💍✨'
+    ];
+
+    const DEFAULT_STATE = {
+      loggedIn: false,
+      currentPage: 1,
+      yourName: '',
+      gender: '',
+      loveSomeone: '',
+      partnerName: '',
+      startDate: '',
+      favColor: '#ff2d6a',
+      favColorLabel: 'Rose Pink',
+      favFood: '',
+      favSong: '',
+      favPlace: '',
+      favMovie: '',
+      favThings: '',
+      loveMessage: '',
+      photos: [],
+      loveMeterLevel: 0
+    };
+
+    let appState = { ...DEFAULT_STATE };
+    let liveTimerId = null;
+    let quoteIndex = 0;
+    let cuteMsgIndex = 0;
+    let toastTimer = null;
+
+    const LOVE_TIERS = [
+      { pct: 99, display: '99%', status: 'Soulmate Connection — Overflowing with warmth & devotion! ✨' },
+      { pct: 100, display: '100%', status: 'Pure Perfection — Two hearts beating in total harmony! 💖' },
+      { pct: 100, display: '500%', status: 'Over the Moon — Your love sparkles brighter than the stars! 🌙🌹' },
+      { pct: 100, display: '1000%', status: 'Unbreakable Magic — Cute teddy hugs & endless butterflies! 🧸🦋' },
+      { pct: 100, display: '∞%', status: 'Infinite Forever Love — Written in the stars for all time! ♾️💍' }
+    ];
+
+    /* ================== INITIALIZATION ================== */
+    function initApp() {
+      const todayIso = getLocalTodayIso();
+      const startDateInput = document.getElementById('startDate');
+      if (startDateInput) {
+        startDateInput.max = todayIso;
+      }
+
+      spawnFloatingParticles();
+      loadFromStorage();
+      syncUiFromState();
+
+      quoteIndex = Math.floor(Math.random() * ROMANTIC_QUOTES.length);
+      cuteMsgIndex = Math.floor(Math.random() * CUTE_MESSAGES.length);
+      renderQuote();
+      renderCuteMessage();
+
+      const targetPage = appState.loggedIn
+        ? (appState.partnerName && appState.startDate ? (appState.currentPage || 3) : 2)
+        : 1;
+      navigateTo(targetPage, true);
+    }
+
+    function getLocalTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    /* ================== FLOATING HEARTS, ROSES & TEDDIES ================== */
+    function spawnFloatingParticles() {
+      const container = document.getElementById('particlesContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const icons = ['❤️', '💖', '💕', '🌹', '🧸', '💘', '🌹', '🧸', '💗'];
+      const count = window.innerWidth < 600 ? 18 : 28;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-item';
+        el.textContent = icons[i % icons.length];
+        const left = Math.random() * 96 + 2;
+        const size = 18 + Math.random() * 20;
+        const duration = 9 + Math.random() * 10;
+        const delay = -Math.random() * 16;
+        const sway = (Math.random() * 64 - 32).toFixed(0) + 'px';
+        const rot = (Math.random() * 44 - 22).toFixed(0) + 'deg';
+
+        el.style.left = `${left}%`;
+        el.style.fontSize = `${size}px`;
+        el.style.animationDuration = `${duration}s`;
+        el.style.animationDelay = `${delay}s`;
+        el.style.setProperty('--sway', sway);
+        el.style.setProperty('--rot', rot);
+        container.appendChild(el);
+      }
+    }
+
+    function triggerBurst(originX, originY, count = 18) {
+      const container = document.getElementById('burstContainer');
+      if (!container) return;
+      const symbols = ['❤️', '💖', '🌹', '🧸', '💋', '✨', '💕'];
+      const cx = originX ?? window.innerWidth / 2;
+      const cy = originY ?? window.innerHeight / 2;
+
+      for (let i = 0; i < count; i++) {
+        const item = document.createElement('span');
+        item.className = 'burst-item';
+        item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+        const dist = 70 + Math.random() * 140;
+        item.style.left = `${cx}px`;
+        item.style.top = `${cy}px`;
+        item.style.setProperty('--bx', `${Math.cos(angle) * dist}px`);
+        item.style.setProperty('--by', `${Math.sin(angle) * dist - 40}px`);
+        item.style.setProperty('--br', `${Math.round(Math.random() * 140 - 70)}deg`);
+        container.appendChild(item);
+        setTimeout(() => item.remove(), 1550);
+      }
+    }
+
+    /* ================== STORAGE ================== */
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...DEFAULT_STATE, ...parsed };
+          if (!Array.isArray(appState.photos)) appState.photos = [];
+        }
+      } catch (e) {
+        console.warn('Could not load saved story:', e);
+      }
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        return true;
+      } catch (e) {
+        showToast('Storage almost full! Try removing a photo if needed 📸');
+        return false;
+      }
+    }
+
+    function syncUiFromState() {
+      document.getElementById('yourName').value = appState.yourName || '';
+      updateGenderButtons();
+      updateLoveSomeoneButtons();
+
+      document.getElementById('partnerName').value = appState.partnerName || '';
+      document.getElementById('startDate').value = appState.startDate || '';
+      document.getElementById('favColorPicker').value = isHexColor(appState.favColor) ? appState.favColor : '#ff2d6a';
+      document.getElementById('favColor').value = appState.favColorLabel || '';
+      document.getElementById('favFood').value = appState.favFood || '';
+      document.getElementById('favSong').value = appState.favSong || '';
+      document.getElementById('favPlace').value = appState.favPlace || '';
+      document.getElementById('favMovie').value = appState.favMovie || '';
+      document.getElementById('favThings').value = appState.favThings || '';
+      document.getElementById('loveMessage').value = appState.loveMessage || '';
+
+      updateGreeting();
+      updateDurationPreview();
+      renderPhotoPreviews();
+      renderLoveStoryPage();
+    }
+
+    function isHexColor(val) {
+      return /^#[0-9A-Fa-f]{6}$/.test(val || '');
+    }
+
+    /* ================== NAVIGATION ================== */
+    function navigateTo(pageNum, silent = false) {
+      if (!silent && pageNum > 1 && !appState.loggedIn) {
+        showToast('Please complete Love Login first 💌');
+        pageNum = 1;
+      }
+
+      if (!silent && pageNum === 3 && (!appState.partnerName.trim() || !appState.startDate)) {
+        showToast('Please save Partner Name & Starting Date first 📝');
+        pageNum = 2;
+      }
+
+      appState.currentPage = pageNum;
+      saveToStorage();
+
+      [1, 2, 3].forEach((n) => {
+        document.getElementById(`page${n}`).classList.toggle('active', n === pageNum);
+        document.getElementById(`navPage${n}`).classList.toggle('active', n === pageNum);
+      });
+
+      if (pageNum === 2) {
+        updateGreeting();
+        updateDurationPreview();
+      } else if (pageNum === 3) {
+        renderLoveStoryPage();
+        startLiveCounter();
+      } else {
+        stopLiveCounter();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Android Back Button helper
+    window.handleNativeBack = function () {
+      const lightbox = document.getElementById('lightboxModal');
+      if (lightbox.classList.contains('open')) {
+        closeLightbox();
+        return true;
+      }
+      const resetModal = document.getElementById('resetModal');
+      if (resetModal.classList.contains('open')) {
+        closeResetModal();
+        return true;
+      }
+      const codeModal = document.getElementById('codeModal');
+      if (codeModal.classList.contains('open')) {
+        closeCodeModal();
+        return true;
+      }
+      if (appState.currentPage > 1) {
+        navigateTo(appState.currentPage - 1, true);
+        return true;
+      }
+      return false;
+    };
+
+    /* ================== PAGE 1: LOVE LOGIN ================== */
+    function selectGender(gender) {
+      appState.gender = gender;
+      updateGenderButtons();
+      hideError('errGender');
+    }
+
+    function updateGenderButtons() {
+      document.getElementById('genderMale').classList.toggle('selected', appState.gender === 'Male');
+      document.getElementById('genderFemale').classList.toggle('selected', appState.gender === 'Female');
+    }
+
+    function selectLoveSomeone(answer) {
+      appState.loveSomeone = answer;
+      updateLoveSomeoneButtons();
+      hideError('errLoveSomeone');
+    }
+
+    function updateLoveSomeoneButtons() {
+      document.getElementById('loveYes').classList.toggle('selected', appState.loveSomeone === 'Yes');
+      document.getElementById('loveNo').classList.toggle('selected', appState.loveSomeone === 'No');
+      document.getElementById('loveNoNote').classList.toggle('visible', appState.loveSomeone === 'No');
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('yourName').value.trim();
+      let valid = true;
+
+      if (!nameInput) {
+        showError('errYourName');
+        valid = false;
+      } else {
+        hideError('errYourName');
+      }
+
+      if (!appState.gender) {
+        showError('errGender');
+        valid = false;
+      } else {
+        hideError('errGender');
+      }
+
+      if (!appState.loveSomeone) {
+        showError('errLoveSomeone');
+        valid = false;
+      } else {
+        hideError('errLoveSomeone');
+      }
+
+      if (!valid) {
+        showToast('Please fill in all Love Login fields 💕');
+        return;
+      }
+
+      appState.yourName = nameInput;
+      appState.loggedIn = true;
+      saveToStorage();
+
+      const btn = document.getElementById('loginSubmitBtn');
+      const rect = btn.getBoundingClientRect();
+      triggerBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 20);
+      showToast(`Welcome, ${appState.yourName}! 💖`);
+
+      setTimeout(() => navigateTo(2), 260);
+    }
+
+    function showError(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('visible');
+    }
+
+    function hideError(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('visible');
+    }
+
+    /* ================== PAGE 2: RELATIONSHIP DETAILS ================== */
+    function updateGreeting() {
+      const greeting = document.getElementById('detailsGreeting');
+      if (appState.yourName) {
+        greeting.textContent = `Hi ${appState.yourName} 💕 Tell us about your special one, your starting date, and your favourite memories together.`;
+      }
+    }
+
+    function syncColorToText(hex) {
+      appState.favColor = hex;
+      const textInput = document.getElementById('favColor');
+      if (!textInput.value.trim() || isHexColor(textInput.value.trim())) {
+        textInput.value = hex.toUpperCase();
+      }
+    }
+
+    function calculateRelationshipDuration(dateStr) {
+      if (!dateStr) {
+        return { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0, totalDays: 0, valid: false };
+      }
+
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) {
+        return { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0, totalDays: 0, valid: false };
+      }
+
+      const start = new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0);
+      const now = new Date();
+      if (start > now) {
+        return { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0, totalDays: 0, valid: true };
+      }
+
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let days = now.getDate() - start.getDate();
+
+      if (days < 0) {
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+        months -= 1;
+      }
+      if (months < 0) {
+        months += 12;
+        years -= 1;
+      }
+
+      const diffMs = Math.max(0, now.getTime() - start.getTime());
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      return { years, months, days, hours, minutes, seconds, totalDays, valid: true };
+    }
+
+    function updateDurationPreview() {
+      const dateVal = document.getElementById('startDate').value;
+      if (dateVal) hideError('errStartDate');
+      const d = calculateRelationshipDuration(dateVal);
+      document.getElementById('previewYears').textContent = d.years;
+      document.getElementById('previewMonths').textContent = d.months;
+      document.getElementById('previewDays').textContent = d.days;
+    }
+
+    function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const remainingSlots = Math.max(0, 12 - appState.photos.length);
+      const selectedFiles = files.slice(0, remainingSlots);
+      if (files.length > remainingSlots) {
+        showToast('You can save up to 12 couple photos in your story 📸');
+      }
+
+      let processed = 0;
+      selectedFiles.forEach((file) => {
+        if (!file.type.startsWith('image/')) {
+          processed++;
+          return;
+        }
+        compressImageFile(file, 720, 0.78, (dataUrl) => {
+          if (dataUrl) {
+            appState.photos.push({
+              id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+              dataUrl,
+              caption: `Sweet Memory #${appState.photos.length + 1}`
+            });
+          }
+          processed++;
+          if (processed === selectedFiles.length) {
+            saveToStorage();
+            renderPhotoPreviews();
+            showToast('Couple photo added with love! 💖');
+          }
+        });
+      });
+
+      event.target.value = '';
+    }
+
+    function compressImageFile(file, maxDim, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          try {
+            callback(canvas.toDataURL('image/jpeg', quality));
+          } catch (err) {
+            callback(e.target.result);
+          }
+        };
+        img.onerror = () => callback(null);
+        img.src = e.target.result;
+      };
+      reader.onerror = () => callback(null);
+      reader.readAsDataURL(file);
+    }
+
+    function renderPhotoPreviews() {
+      const grid = document.getElementById('photoPreviewGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      appState.photos.forEach((photo, idx) => {
+        const card = document.createElement('div');
+        card.className = 'preview-thumb';
+        card.innerHTML = `
+          <img src="${photo.dataUrl}" alt="Couple preview ${idx + 1}" />
+          <button type="button" class="remove-photo-btn" aria-label="Remove photo ${idx + 1}" onclick="removePhoto('${photo.id}')">×</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function removePhoto(photoId) {
+      appState.photos = appState.photos.filter((p) => p.id !== photoId);
+      saveToStorage();
+      renderPhotoPreviews();
+      renderStoryGallery();
+      showToast('Photo removed');
+    }
+
+    function handleSaveDetails(event) {
+      event.preventDefault();
+      const partnerName = document.getElementById('partnerName').value.trim();
+      const startDate = document.getElementById('startDate').value;
+
+      let valid = true;
+      if (!partnerName) {
+        showError('errPartnerName');
+        valid = false;
+      } else {
+        hideError('errPartnerName');
+      }
+
+      if (!startDate) {
+        showError('errStartDate');
+        valid = false;
+      } else {
+        hideError('errStartDate');
+      }
+
+      if (!valid) {
+        showToast('Please enter Partner Name and Starting Date 🌹');
+        return;
+      }
+
+      appState.partnerName = partnerName;
+      appState.startDate = startDate;
+      appState.favColor = document.getElementById('favColorPicker').value;
+      appState.favColorLabel = document.getElementById('favColor').value.trim() || appState.favColor;
+      appState.favFood = document.getElementById('favFood').value.trim();
+      appState.favSong = document.getElementById('favSong').value.trim();
+      appState.favPlace = document.getElementById('favPlace').value.trim();
+      appState.favMovie = document.getElementById('favMovie').value.trim();
+      appState.favThings = document.getElementById('favThings').value.trim();
+      appState.loveMessage = document.getElementById('loveMessage').value.trim();
+
+      saveToStorage();
+      const btn = document.getElementById('saveDetailsBtn');
+      const rect = btn.getBoundingClientRect();
+      triggerBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+      showToast('Our Love Story saved! 💖');
+
+      setTimeout(() => navigateTo(3), 260);
+    }
+
+    /* ================== PAGE 3: OUR LOVE STORY ================== */
+    function renderLoveStoryPage() {
+      const yourName = appState.yourName || 'You';
+      const partnerName = appState.partnerName || 'Your Love';
+
+      document.getElementById('displayYourName').textContent = yourName;
+      document.getElementById('displayPartnerName').textContent = partnerName;
+
+      // Badges
+      const badgesEl = document.getElementById('coupleBadges');
+      const genderEmoji = appState.gender === 'Male' ? '👨' : appState.gender === 'Female' ? '👩' : '💫';
+      const formattedDate = formatNiceDate(appState.startDate);
+      badgesEl.innerHTML = `
+        <span class="badge-pill">${genderEmoji} ${escapeHtml(yourName)} (${escapeHtml(appState.gender || 'Partner')})</span>
+        <span class="badge-pill">📅 Since ${escapeHtml(formattedDate)}</span>
+        <span class="badge-pill">💘 Love Status: ${appState.loveSomeone === 'No' ? 'Dreaming Together 🧸' : 'Madly in Love 💖'}</span>
+      `;
+
+      updateLiveCounterValues();
+      updateLoveMeterDisplay();
+      renderFavouritesGrid();
+
+      const msgEl = document.getElementById('displayLoveMessage');
+      msgEl.textContent = appState.loveMessage
+        ? `“${appState.loveMessage}”`
+        : `“Dear ${partnerName}, every moment with you feels like my favourite page in the most magical love story.”`;
+
+      renderCuteMessage();
+      renderStoryGallery();
+      renderForeverSection();
+    }
+
+    function formatNiceDate(dateStr) {
+      if (!dateStr) return 'Day One';
+      const parts = dateStr.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    function startLiveCounter() {
+      stopLiveCounter();
+      updateLiveCounterValues();
+      liveTimerId = setInterval(updateLiveCounterValues, 1000);
+    }
+
+    function stopLiveCounter() {
+      if (liveTimerId) {
+        clearInterval(liveTimerId);
+        liveTimerId = null;
+      }
+    }
+
+    function updateLiveCounterValues() {
+      const d = calculateRelationshipDuration(appState.startDate);
+      document.getElementById('liveYears').textContent = d.years;
+      document.getElementById('liveMonths').textContent = d.months;
+      document.getElementById('liveDays').textContent = d.days;
+      document.getElementById('liveHours').textContent = String(d.hours).padStart(2, '0');
+      document.getElementById('liveMinutes').textContent = String(d.minutes).padStart(2, '0');
+      document.getElementById('liveSeconds').textContent = String(d.seconds).padStart(2, '0');
+      document.getElementById('totalDaysBanner').textContent =
+        `✨ ${d.totalDays.toLocaleString()} unforgettable days together and counting!`;
+    }
+
+    function boostLoveMeter() {
+      appState.loveMeterLevel = (appState.loveMeterLevel + 1) % LOVE_TIERS.length;
+      saveToStorage();
+      updateLoveMeterDisplay();
+      triggerBurst(window.innerWidth / 2, window.innerHeight * 0.45, 22);
+      showToast('Love Meter boosted! 💓');
+    }
+
+    function updateLoveMeterDisplay() {
+      const tier = LOVE_TIERS[appState.loveMeterLevel] || LOVE_TIERS[0];
+      document.getElementById('loveMeterScore').textContent = tier.display;
+      const fill = document.getElementById('loveMeterFill');
+      fill.style.width = `${tier.pct}%`;
+      fill.textContent = `💖 ${tier.display}`;
+      document.getElementById('loveMeterStatus').textContent = tier.status;
+      document.getElementById('loveMeterBarWrap').setAttribute('aria-valuenow', String(tier.pct));
+    }
+
+    function renderFavouritesGrid() {
+      const grid = document.getElementById('favouritesGrid');
+      const items = [
+        {
+          icon: '🎨',
+          label: 'Favourite Colour',
+          value: appState.favColorLabel || 'Rose Pink',
+          colorHex: appState.favColor || '#ff2d6a'
+        },
+        { icon: '🍕', label: 'Favourite Food', value: appState.favFood || 'Sweet treats together' },
+        { icon: '🎵', label: 'Favourite Song', value: appState.favSong || 'Our special heartbeat melody' },
+        { icon: '📍', label: 'Favourite Place', value: appState.favPlace || 'Wherever we are together' },
+        { icon: '🎬', label: 'Favourite Movie', value: appState.favMovie || 'Our romantic movie nights' },
+        { icon: '🧸', label: 'Favourite Things', value: appState.favThings || 'Long talks, warm hugs & endless laughter' }
+      ];
+
+      grid.innerHTML = items.map((item) => `
+        <div class="fav-card">
+          <span class="fav-icon">${item.icon}</span>
+          <div class="fav-label">${escapeHtml(item.label)}</div>
+          <div class="fav-value">
+            ${item.colorHex ? `<span class="color-dot" style="background:${escapeHtml(item.colorHex)};"></span>` : ''}
+            <span>${escapeHtml(item.value)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function nextQuote() {
+      let next = Math.floor(Math.random() * ROMANTIC_QUOTES.length);
+      if (next === quoteIndex) next = (quoteIndex + 1) % ROMANTIC_QUOTES.length;
+      quoteIndex = next;
+      const box = document.getElementById('quoteCardBox');
+      box.style.opacity = '0.4';
+      box.style.transform = 'scale(0.98)';
+      setTimeout(() => {
+        renderQuote();
+        box.style.opacity = '1';
+        box.style.transform = 'scale(1)';
+      }, 150);
+    }
+
+    function renderQuote() {
+      const q = ROMANTIC_QUOTES[quoteIndex];
+      document.getElementById('quoteText').textContent = q.text;
+      document.getElementById('quoteAuthor').textContent = q.author;
+    }
+
+    function nextCuteMessage() {
+      let next = Math.floor(Math.random() * CUTE_MESSAGES.length);
+      if (next === cuteMsgIndex) next = (cuteMsgIndex + 1) % CUTE_MESSAGES.length;
+      cuteMsgIndex = next;
+      const box = document.getElementById('cuteMsgCardBox');
+      box.style.opacity = '0.4';
+      box.style.transform = 'scale(0.98)';
+      setTimeout(() => {
+        renderCuteMessage();
+        box.style.opacity = '1';
+        box.style.transform = 'scale(1)';
+      }, 150);
+    }
+
+    function renderCuteMessage() {
+      const partner = appState.partnerName || 'my love';
+      const raw = CUTE_MESSAGES[cuteMsgIndex];
+      document.getElementById('cuteMessageText').textContent = raw.replace(/\{partner\}/g, partner);
+    }
+
+    function renderStoryGallery() {
+      const container = document.getElementById('storyGalleryContainer');
+      if (!appState.photos.length) {
+        container.innerHTML = `
+          <div class="empty-gallery">
+            <div style="font-size: 2.2rem; margin-bottom: 8px;">📸🌹</div>
+            <div style="font-weight: 700; margin-bottom: 6px;">Your Couple Photo Gallery Awaits</div>
+            <p style="font-size: 0.9rem; margin-bottom: 14px;">Upload your favourite selfies, dates, and candid moments on Page 2 to see them shine here.</p>
+            <button type="button" class="btn-secondary" onclick="navigateTo(2)">Upload Photos Now 💕</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="gallery-grid">
+          ${appState.photos.map((photo, idx) => `
+            <div class="gallery-item" onclick="openLightbox(${idx})" role="button" tabindex="0" aria-label="Open photo ${idx + 1}">
+              <img src="${photo.dataUrl}" alt="Couple memory ${idx + 1}" />
+              <div class="gallery-caption">💖 Memory #${idx + 1}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderForeverSection() {
+      const yName = appState.yourName || 'You';
+      const pName = appState.partnerName || 'Your Love';
+      document.getElementById('foreverTitle').textContent = `${yName} & ${pName} — Forever Together`;
+      document.getElementById('anniversaryCountdown').textContent = getNextAnniversaryText(appState.startDate);
+    }
+
+    function getNextAnniversaryText(dateStr) {
+      if (!dateStr) return '🎉 Every day with you is an anniversary!';
+      const parts = dateStr.split('-').map(Number);
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let nextAnniv = new Date(now.getFullYear(), parts[1] - 1, parts[2]);
+      if (nextAnniv < todayMidnight) {
+        nextAnniv = new Date(now.getFullYear() + 1, parts[1] - 1, parts[2]);
+      }
+      const diffDays = Math.round((nextAnniv - todayMidnight) / (1000 * 60 * 60 * 24));
+      if (diffDays === 0) return '🥂 Happy Anniversary Today! Wishing you endless joy! 💖';
+      return `🥂 ${diffDays} ${diffDays === 1 ? 'day' : 'days'} until your next anniversary!`;
+    }
+
+    function sendKissesAndHugs(event) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      triggerBurst(rect.left + rect.width / 2, rect.top, 28);
+      showToast(`Sent 1,000 kisses & teddy hugs to ${appState.partnerName || 'your love'}! 💋🧸`);
+    }
+
+    /* ================== LIGHTBOX, RESET & COPY HTML ================== */
+    function openLightbox(index) {
+      const photo = appState.photos[index];
+      if (!photo) return;
+      document.getElementById('lightboxImage').src = photo.dataUrl;
+      document.getElementById('lightboxCaption').textContent =
+        `${appState.yourName || 'You'} ❤️ ${appState.partnerName || 'Partner'} — Memory #${index + 1}`;
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function closeLightbox(event) {
+      if (!event || event.target.id === 'lightboxModal') {
+        document.getElementById('lightboxModal').classList.remove('open');
+      }
+    }
+
+    function openResetModal() {
+      document.getElementById('resetModal').classList.add('open');
+    }
+
+    function closeResetModal(event) {
+      if (!event || event.target.id === 'resetModal') {
+        document.getElementById('resetModal').classList.remove('open');
+      }
+    }
+
+    function confirmResetWebsite() {
+      stopLiveCounter();
+      localStorage.removeItem(STORAGE_KEY);
+      appState = { ...DEFAULT_STATE, photos: [] };
+      closeResetModal();
+      syncUiFromState();
+      navigateTo(1, true);
+      showToast('Website reset! Ready for a fresh love story 💖');
+    }
+
+    async function copyHtmlCode() {
+      // 1. Native Android bridge if running inside Android WebView
+      if (window.AndroidBridge && typeof window.AndroidBridge.copyHtmlCode === 'function') {
+        try {
+          const ok = window.AndroidBridge.copyHtmlCode();
+          if (ok) {
+            showToast('Complete index.html code copied! Ready for GitHub Pages 🚀');
+            return;
+          }
+        } catch (err) {
+          console.warn('AndroidBridge copy failed, using web fallback:', err);
+        }
+      }
+
+      // 2. Web / GitHub Pages pristine source fetch or clean DOM snapshot
+      let htmlSource = '';
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch(window.location.href.split('#')[0], { cache: 'no-store' });
+          if (res.ok) htmlSource = await res.text();
+        } catch (e) {}
+      }
+
+      if (!htmlSource) {
+        htmlSource = buildCleanHtmlSnapshot();
+      }
+
+      const copied = await writeTextToClipboard(htmlSource);
+      if (copied) {
+        showToast('Complete index.html code copied! Ready for GitHub Pages 🚀');
+      } else {
+        document.getElementById('htmlCodeTextarea').value = htmlSource;
+        document.getElementById('codeModal').classList.add('open');
+      }
+    }
+
+    function buildCleanHtmlSnapshot() {
+      const clone = document.documentElement.cloneNode(true);
+      const particles = clone.querySelector('#particlesContainer');
+      if (particles) particles.innerHTML = '';
+      const burst = clone.querySelector('#burstContainer');
+      if (burst) burst.innerHTML = '';
+      const toast = clone.querySelector('#toast');
+      if (toast) {
+        toast.className = 'toast';
+        toast.textContent = '';
+      }
+      ['page1', 'page2', 'page3'].forEach((id, idx) => {
+        const p = clone.querySelector('#' + id);
+        if (p) p.classList.toggle('active', idx === 0);
+        const nav = clone.querySelector('#navPage' + (idx + 1));
+        if (nav) nav.classList.toggle('active', idx === 0);
+      });
+      clone.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+      clone.querySelectorAll('input:not([type="color"]), textarea').forEach((el) => {
+        el.removeAttribute('value');
+        if (el.tagName === 'TEXTAREA') el.textContent = '';
+      });
+      const previewGrid = clone.querySelector('#photoPreviewGrid');
+      if (previewGrid) previewGrid.innerHTML = '';
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    async function writeTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function closeCodeModal(event) {
+      if (!event || event.target.id === 'codeModal') {
+        document.getElementById('codeModal').classList.remove('open');
+      }
+    }
+
+    function downloadHtmlFile() {
+      const code = document.getElementById('htmlCodeTextarea').value || buildCleanHtmlSnapshot();
+      const blob = new Blob([code], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded index.html 💖');
+    }
+
+    /* ================== HELPERS ================== */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
